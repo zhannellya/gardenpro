@@ -1,0 +1,108 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="GardenPro.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="kk">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GardenPro — бақша дүкені</title>
+    <link rel="icon" href="<%= ResolveUrl("~/Images/favicon.svg") %>" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/site.css") %>" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true" />
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand" href="<%= ResolveUrl("~/Default.aspx") %>">
+                    <img src="<%= ResolveUrl("~/Images/logo.svg") %>" alt="GardenPro логотипі" />
+                    <span>GardenPro</span>
+                </a>
+                <button type="button" class="icon-btn nav-toggle" aria-label="Мәзір">☰</button>
+                <nav class="main-nav">
+                    <a href="<%= ResolveUrl("~/Default.aspx") %>" class="<%= NavClass("Default.aspx") %>">Басты бет</a>
+                    <a href="<%= ResolveUrl("~/Products.aspx") %>" class="<%= NavClass("Products.aspx") %>">Тауарлар</a>
+                    <a href="<%= ResolveUrl("~/Order.aspx") %>" class="<%= NavClass("Order.aspx") %>">Тапсырыс беру</a>
+                    <a href="<%= ResolveUrl("~/Queue.aspx") %>" class="<%= NavClass("Queue.aspx") %>">Электронды кезек</a>
+                    <a href="<%= ResolveUrl("~/QueueBoard.aspx") %>" class="<%= NavClass("QueueBoard.aspx") %>">Кезек таблосы</a>
+                    <a href="<%= ResolveUrl("~/Contact.aspx") %>" class="<%= NavClass("Contact.aspx") %>">Байланыс</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <asp:TextBox ID="txtSearch" runat="server" MaxLength="80" placeholder="Іздеу..." />
+                        <asp:Button ID="btnSearch" runat="server" Text="Іздеу" OnClick="btnSearch_Click" CausesValidation="false" UseSubmitBehavior="true" />
+                    </div>
+                    <div class="cart-wrap">
+                        <a href="<%= ResolveUrl("~/Order.aspx") %>" class="icon-btn cart-toggle" title="Себет">
+                            🛒
+                            <span class="cart-count"><asp:Literal ID="litCartCount" runat="server" /></span>
+                        </a>
+                        <div class="cart-panel">
+                            <asp:Repeater ID="rptCart" runat="server">
+                                <ItemTemplate>
+                                    <div class="cart-item">
+                                        <img src='<%# ResolveUrl(Eval("ImageUrl").ToString()) %>' alt="" />
+                                        <div>
+                                            <strong><%# Eval("Name") %></strong><br />
+                                            <%# Eval("Quantity") %> × <%# string.Format("{0:N0} ₸", Eval("Price")) %>
+                                        </div>
+                                    </div>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                            <asp:Panel ID="pnlCartEmpty" runat="server" CssClass="cart-empty">Себет бос</asp:Panel>
+                            <asp:HyperLink ID="lnkCartOrder" runat="server" NavigateUrl="~/Order.aspx" CssClass="btn btn-primary btn-small btn-block" Text="Тапсырыс беру" />
+                        </div>
+                    </div>
+                    <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="~/Login.aspx" CssClass="btn btn-outline btn-small" Text="Кіру" />
+                    <asp:Label ID="lblUser" runat="server" CssClass="user-chip" />
+                    <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn btn-outline btn-small" Text="Шығу" OnClick="btnLogout_Click" CausesValidation="false" />
+                </div>
+            </div>
+        </header>
+
+        <main class="master-main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div>
+                    <h3>GardenPro</h3>
+                    <p>Гүлдер, көшеттер, бақша құралдары, топырақ пен тыңайтқыштар — бәрі бір жерде. Қазақстан бойынша жеткіземіз.</p>
+                    <div class="socials">
+                        <a href="https://instagram.com" target="_blank" rel="noopener">Ig</a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener">Fb</a>
+                        <a href="https://wa.me/77071234567" target="_blank" rel="noopener">Wa</a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Беттер</h3>
+                    <p><a href="<%= ResolveUrl("~/Products.aspx") %>">Тауарлар</a></p>
+                    <p><a href="<%= ResolveUrl("~/Order.aspx") %>">Тапсырыс беру</a></p>
+                    <p><a href="<%= ResolveUrl("~/Queue.aspx") %>">Электронды кезек</a></p>
+                    <p><a href="<%= ResolveUrl("~/QueueBoard.aspx") %>">Кезек таблосы</a></p>
+                </div>
+                <div>
+                    <h3>Қызметкерлер</h3>
+                    <p><a href="<%= ResolveUrl("~/Login.aspx") %>">Жүйеге кіру</a></p>
+                    <p><a href="<%= ResolveUrl("~/Operator.aspx") %>">Оператор панелі</a></p>
+                    <p><a href="<%= ResolveUrl("~/Admin.aspx") %>">Әкімші панелі</a></p>
+                </div>
+                <div>
+                    <h3>Байланыс</h3>
+                    <p>Алматы, Абай даңғылы 150</p>
+                    <p>+7 727 123 45 67</p>
+                    <p>info@gardenpro.kz</p>
+                    <p>Дс–Сб: 09:00–19:00</p>
+                </div>
+            </div>
+            <div class="container copy">© <asp:Literal ID="litYear" runat="server" /> GardenPro. Барлық құқықтар қорғалған.</div>
+        </footer>
+        <script src="<%= ResolveUrl("~/Scripts/site.js") %>"></script>
+        <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+    </form>
+</body>
+</html>
