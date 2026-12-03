@@ -1,0 +1,25 @@
+GARDENPRO — VISUAL STUDIO-ДА ҚАЛАЙ АШУ
+
+1) Visual Studio 2019 немесе 2022 орнатыңыз.
+   Workload: "ASP.NET and web development"
+
+2) SQL Server LocalDB Visual Studio-мен бірге келеді.
+
+3) Осы қалтаны ашыңыз:
+   GardenPro\GardenPro.sln
+   (web қалтасын ашпаңыз)
+
+4) View → SQL Server Object Explorer
+   (localdb)\MSSQLLocalDB серверіне қосылыңыз.
+
+5) Database\GardenProDB.sql файлын ашып, Execute (▶) басыңыз.
+   GardenProDB базасы жасалады.
+
+6) F5 басыңыз. Сайт браузерде ашылады.
+
+КІРУ:
+  admin       / GardenPro2026!
+  operatorA   / Operator123!
+
+Егер қосылмаса, Web.config ішіндегі жолды өзгертіңіз:
+  Data Source=.\SQLEXPRESS;Initial Catalog=GardenProDB;Integrated Security=True;
