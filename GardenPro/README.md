@@ -11,11 +11,8 @@ ASP.NET Web Forms (.NET Framework 4.8) + SQL Server университеттік
    - .NET desktop development (немесе .NET Framework 4.8 targeting pack)
 2. **SQL Server LocalDB** немесе **SQL Server Express** орнатыңыз (Visual Studio-мен бірге келеді).
 3. `GardenPro.sln` файлын Visual Studio-да ашыңыз.
-4. Дерекқорды құрыңыз:
-   - SQL Server Object Explorer / SSMS арқылы `(localdb)\MSSQLLocalDB` серверіне қосылыңыз.
-   - `Database/GardenProDB.sql` скриптін ашып, **Execute** басыңыз.
-   - Скрипт `GardenProDB` базасын, кестелерді, байланыстарды және үлгі деректерді жасайды.
-5. `Web.config` ішіндегі байланыс жолын тексеріңіз:
+4. **F5** басыңыз. Бірінші іске қосылғанда `GardenProDB` базасы өзі құрылады (LocalDB немесе SQLEXPRESS). SQL-ды қолмен орындаудың қажеті жоқ.
+5. Қажет болса `Web.config` байланыс жолын тексеріңіз:
 
 ```xml
 <add name="GardenProConnection"

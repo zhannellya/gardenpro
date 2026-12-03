@@ -26,4 +26,4 @@ npm run dev
 
 ## Visual Studio (университет жобасы)
 
-`GardenPro/GardenPro.sln` — ASP.NET Web Forms. SQL скрипті: `GardenPro/Database/GardenProDB.sql`.
+`GardenPro/GardenPro.sln` — ASP.NET Web Forms. Visual Studio-да ашып, F5 басыңыз. База бірінші іске қосылғанда өзі құрылады.

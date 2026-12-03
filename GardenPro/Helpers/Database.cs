@@ -14,6 +14,10 @@ namespace GardenPro.Helpers
         {
             get
             {
+                if (!string.IsNullOrEmpty(DatabaseSetup.ResolvedConnection))
+                {
+                    return DatabaseSetup.ResolvedConnection;
+                }
                 ConnectionStringSettings settings = ConfigurationManager.ConnectionStrings["GardenProConnection"];
                 if (settings == null || string.IsNullOrWhiteSpace(settings.ConnectionString))
                 {

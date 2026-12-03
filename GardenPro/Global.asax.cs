@@ -1,5 +1,6 @@
 using System;
 using System.Web;
+using GardenPro.Helpers;
 
 namespace GardenPro
 {
@@ -7,6 +8,7 @@ namespace GardenPro
     {
         protected void Application_Start(object sender, EventArgs e)
         {
+            DatabaseSetup.EnsureDatabase();
         }
 
         protected void Session_Start(object sender, EventArgs e)

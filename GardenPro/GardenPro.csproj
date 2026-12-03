@@ -122,6 +122,7 @@
     <Compile Include="Helpers\AuthHelper.cs" />
     <Compile Include="Helpers\CartHelper.cs" />
     <Compile Include="Helpers\Database.cs" />
+    <Compile Include="Helpers\DatabaseSetup.cs" />
     <Compile Include="Helpers\PasswordHasher.cs" />
     <Compile Include="Helpers\QueueHelper.cs" />
     <Compile Include="Helpers\ValidationHelper.cs" />
