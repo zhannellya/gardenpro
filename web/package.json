@@ -2,9 +2,9 @@
   "name": "gardenpro",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "next dev -p 8000",
     "build": "next build && node scripts/migrate.mjs",
-    "start": "next start -p 3000"
+    "start": "next start -p 8000"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.2.17",
