@@ -79,6 +79,10 @@ export default function OrderForm() {
     }
     setSummary(data.summary);
     if (save) setSuccess(true);
+    requestAnimationFrame(() => {
+      const el = document.querySelector(".success-box") || document.querySelector(".summary-box");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
   function clear() {

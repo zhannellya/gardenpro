@@ -24,7 +24,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
 
 body {
   font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
@@ -60,6 +60,7 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 18px;
   min-height: var(--header-h);
+  min-width: 0;
 }
 .brand {
   display: flex;
@@ -497,6 +498,11 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .main-nav { flex-wrap: nowrap; }
+  .main-nav a { padding: 8px 8px; font-size: 0.86rem; }
+  .search-box input { min-width: 110px; }
+}
 @media (max-width: 1024px) {
   .grid-4, .next-list, .dash-grid, .filters, .admin-layout { grid-template-columns: 1fr 1fr; }
   .catalog-layout, .product-details, .form-grid, .footer-grid { grid-template-columns: 1fr; }
@@ -513,9 +519,18 @@ input:focus, select:focus, textarea:focus {
     padding: 12px;
     border-radius: 16px;
     box-shadow: var(--shadow);
+    z-index: 60;
   }
   .main-nav.open { display: flex; }
-  .search-box input { min-width: 90px; }
+  .search-box { display: none; }
+  .user-chip { display: none; }
+  .header-inner { gap: 8px; }
+  .header-actions { gap: 6px; }
+  .brand span { font-size: 1.4rem; }
   .grid-3, .grid-4, .dash-grid, .next-list { grid-template-columns: 1fr; }
   .hero { min-height: 460px; border-radius: 0 0 24px 24px; }
+}
+@media (max-width: 420px) {
+  .brand img { width: 34px; height: 34px; }
+  .container { width: min(1180px, calc(100% - 20px)); }
 }
